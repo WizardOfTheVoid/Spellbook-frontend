@@ -1,0 +1,17 @@
+// Replay and Content share the full workspace beside navigation.
+.overlay-shell.overlay-shell--menuBar.overlay-shell--fullscreen {
+	grid-template-columns: var(--nav-width) minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	gap: 0;
+
+	> .menu-bar { grid-area: 1 / 1; }
+	> .content-sidebar { grid-area: 1 / 2; }
+
+	.menu-header {
+		min-block-size: var(--overlay-header-height, 88px);
+		background: var(--color-overlay-header, #111925);
+		border-bottom-color: var(--color-dark-tertiary);
+	}
+
+	&:has(.content-workspace) .menu-header { min-block-size: 0; }
+}
