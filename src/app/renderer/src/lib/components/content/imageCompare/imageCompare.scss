@@ -1,0 +1,31 @@
+@use '../../../../../../../../packages/shared/src/content/imageCompare.css';
+
+.content-image-compare-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid #2c3a51;
+  border-radius: 12px;
+  background: #101a29;
+  font-size: 13px;
+  line-height: 1.5;
+  &:empty { display: none; }
+  [hidden] { display: none; }
+  section { display: grid; align-content: start; gap: 10px; min-width: 0; }
+  strong { color: #dce7f7; font-size: 14px; }
+  label { display: grid; gap: 5px; min-width: 0; color: #91a4bf; }
+  input[type="text"] { box-sizing: border-box; width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid #304159; border-radius: 6px; background: #0a111d; color: #e7effb; font: inherit; }
+  button { padding: 7px 11px; border: 1px solid #3c4964; border-radius: 7px; background: #1c2940; color: #dfe8f6; font: inherit; cursor: pointer; }
+  :is(input, button):focus-visible { outline: 2px solid #ae85ff; outline-offset: 2px; }
+  button:hover { background: #293854; }
+  .content-image-compare-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .content-image-compare-footer { grid-column: 1 / -1; display: flex; align-items: end; gap: 14px; }
+  .content-image-compare-footer label { flex: 1; }
+  .content-image-compare-footer button { flex-shrink: 0; }
+  .content-inline-error { margin: 0; }
+}
+@container (max-width: 480px) {
+  .content-image-compare-controls { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+}
